@@ -33,6 +33,10 @@ const CONSOLE_THEME_STATE = "__acode_console_theme.json";
  * @param {Boolean} runFile
  * @param {EditorFile} [file] file to run, captured when the run was requested
  */
+// bumped on every save; the preview page polls it and reloads
+let liveVersion = 0;
+let liveHooked = false;
+
 async function run(
 	isConsole = false,
 	target = appSettings.value.previewMode,
@@ -71,6 +75,10 @@ async function run(
 	}
 
 	const uuid = helpers.uuid();
+	if (!liveHooked) {
+		liveHooked = true;
+		editorManager.on("save-file", () => liveVersion++);
+	}
 
 	let isLoading = false;
 	let filename, pathName, extension;
@@ -195,6 +203,11 @@ async function run(
 	function handleRequest(req) {
 		const reqId = req.requestId;
 		let reqPath = req.path.substring(1);
+
+		if (reqPath === "__live") {
+			sendText(String(liveVersion), reqId, "text/plain");
+			return;
+		}
 
 		if (hasTraversalSegment(reqPath)) {
 			error(reqId);
@@ -459,14 +472,18 @@ async function run(
         scripts.forEach(function(el){document.head.removeChild(el)});
       }, 0);
     </script><!-- Injected code, this is not present in original code -->`;
+		const live = isConsole
+			? ""
+			: `<script>(function(){var v="${liveVersion}";setInterval(function(){fetch("/__live",{cache:"no-store"}).then(function(r){return r.text()}).then(function(n){if(n!==v){v=n;location.reload()}}).catch(function(){})},1000)})();</script>`;
 		text = text.replace(/><\/script>/g, ' crossorigin="anonymous"></script>');
+		const head = js + live;
 		const part = text.split("<head>");
 		if (part.length === 2) {
-			text = `${part[0]}<head>${js}${part[1]}`;
+			text = `${part[0]}<head>${head}${part[1]}`;
 		} else if (/<html>/i.test(text)) {
-			text = text.replace("<html>", `<html><head>${js}</head>`);
+			text = text.replace("<html>", `<html><head>${head}</head>`);
 		} else {
-			text = `<head>${js}</head>` + text;
+			text = `<head>${head}</head>` + text;
 		}
 		sendText(text, id);
 	}
