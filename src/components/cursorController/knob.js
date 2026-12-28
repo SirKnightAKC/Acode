@@ -76,8 +76,13 @@ export default class CursorKnob {
 		const rootRect = root.getBoundingClientRect();
 		const firstRect = rows[0].getBoundingClientRect();
 		const y = rows.length > 1 ? firstRect.bottom : firstRect.top;
-		const size = Number(appSettings.value.cursorControllerSize) || 20;
-		const position = appSettings.value.cursorControllerPosition;
+		const compact = appSettings.value.cursorControllerCompact;
+		const size = compact
+			? 20
+			: Number(appSettings.value.cursorControllerSize) || 20;
+		const position = compact
+			? "middle"
+			: appSettings.value.cursorControllerPosition;
 		if (position === "left" || position === "right") {
 			// floats above the bar, near the screen edge
 			const edge = size / 2 + 14;

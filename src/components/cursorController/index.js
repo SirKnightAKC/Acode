@@ -36,6 +36,7 @@ export default class CursorController {
 		editorManager.on(PLACEMENT_EVENTS, this.#onFileChange);
 		appSettings.on("update:cursorController", this.#place);
 		appSettings.on("update:cursorControllerSize", this.#place);
+		appSettings.on("update:cursorControllerCompact", this.#place);
 		appSettings.on("update:cursorControllerPosition", this.#place);
 		keyboardHandler.on("keyboardShow", this.#place);
 		keyboardHandler.on("keyboardHide", this.#place);
