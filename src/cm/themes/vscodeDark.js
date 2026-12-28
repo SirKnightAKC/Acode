@@ -5,7 +5,7 @@ import { tags as t } from "@lezer/highlight";
 export const config = {
 	name: "vscodeDark",
 	dark: true,
-	background: "#1f1f1f",
+	background: "#1e1e1e",
 	foreground: "#cccccc",
 	selection: "#6199ff2f",
 	selectionMatch: "#72a1ff59",
