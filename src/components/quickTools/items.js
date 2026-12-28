@@ -48,6 +48,18 @@ export default [
 	item("hyphen", "letters", "insert", "-", "-"),
 	item("paste", "paste", "command", "paste"),
 	item("select all", "text_format", "command", "selectall"),
+	item("F1", "letters", "key", 112, "F1", false),
+	item("F2", "letters", "key", 113, "F2", false),
+	item("F3", "letters", "key", 114, "F3", false),
+	item("F4", "letters", "key", 115, "F4", false),
+	item("F5", "letters", "key", 116, "F5", false),
+	item("F6", "letters", "key", 117, "F6", false),
+	item("F7", "letters", "key", 118, "F7", false),
+	item("F8", "letters", "key", 119, "F8", false),
+	item("F9", "letters", "key", 120, "F9", false),
+	item("F10", "letters", "key", 121, "F10", false),
+	item("F11", "letters", "key", 122, "F11", false),
+	item("F12", "letters", "key", 123, "F12", false),
 ];
 
 /**
@@ -56,7 +68,7 @@ export default [
  * @returns
  */
 export function description(id) {
-	return strings[`quicktools:${id}`] || strings[id];
+	return strings[`quicktools:${id}`] || strings[id] || id;
 }
 
 /**
