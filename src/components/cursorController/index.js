@@ -35,6 +35,8 @@ export default class CursorController {
 		new MutationObserver(this.#place).observe($footer, { childList: true });
 		editorManager.on(PLACEMENT_EVENTS, this.#onFileChange);
 		appSettings.on("update:cursorController", this.#place);
+		appSettings.on("update:cursorControllerSize", this.#place);
+		appSettings.on("update:cursorControllerPosition", this.#place);
 		keyboardHandler.on("keyboardShow", this.#place);
 		keyboardHandler.on("keyboardHide", this.#place);
 		$footer.addEventListener("transitionend", this.#onFooterTransition);
