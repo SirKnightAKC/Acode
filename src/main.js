@@ -62,6 +62,7 @@ import { canSaveFile } from "lib/commands";
 import config from "lib/config";
 import EditorFile from "lib/editorFile";
 import EditorManager from "lib/editorManager";
+import initPathSuggest from "cm/pathSuggest";
 import ensurePermission from "lib/ensurePermission";
 import fileIcons from "lib/fileIcons";
 import { initFileList } from "lib/fileList";
@@ -760,6 +761,7 @@ async function loadApp() {
 	acode.$headerToggler = $headerToggler;
 	window.actionStack = actionStack.windowCopy();
 	window.editorManager = editorManager;
+	initPathSuggest();
 	setMainMenu(settings.value.openFileListPos);
 	setFileMenu(settings.value.openFileListPos);
 	actionStack.onCloseApp = () => acode.exec("save-state");
