@@ -118,6 +118,8 @@ class QuickToolsManager {
 				}
 			}
 			if (!groupedItems[category]) groupedItems[category] = [];
+			if (/^F\d+$/.test(item.id)) category = "Function keys";
+			if (!groupedItems[category]) groupedItems[category] = [];
 			groupedItems[category].push({ item, index });
 		});
 
