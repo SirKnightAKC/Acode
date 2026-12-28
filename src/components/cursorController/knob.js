@@ -1,4 +1,5 @@
 import quickTools from "components/quickTools";
+import appSettings from "lib/settings";
 
 const MAX_LEAN_PX = 3;
 const LEAN_REACH_PX = 20;
@@ -75,7 +76,23 @@ export default class CursorKnob {
 		const rootRect = root.getBoundingClientRect();
 		const firstRect = rows[0].getBoundingClientRect();
 		const y = rows.length > 1 ? firstRect.bottom : firstRect.top;
+		const size = Number(appSettings.value.cursorControllerSize) || 20;
+		const position = appSettings.value.cursorControllerPosition;
+		if (position === "left" || position === "right") {
+			// floats above the bar, near the screen edge
+			const edge = size / 2 + 14;
+			return {
+				size,
+				x:
+					position === "left"
+						? firstRect.left - rootRect.left + edge
+						: firstRect.right - rootRect.left - edge,
+				bottom: rootRect.bottom - firstRect.top + size / 2 + 26,
+				rows: 2,
+			};
+		}
 		return {
+			size,
 			x: firstRect.left + firstRect.width / 2 - rootRect.left,
 			bottom: rootRect.bottom - y,
 			rows: rows.length,
@@ -86,6 +103,9 @@ export default class CursorKnob {
 		const $knob = this.#element;
 		if (layout) {
 			const { style, dataset } = $knob;
+			style.width = `${layout.size}px`;
+			style.height = `${layout.size}px`;
+			style.margin = `0 0 -${layout.size / 2}px -${layout.size / 2}px`;
 			style.left = `${layout.x}px`;
 			style.bottom = `${layout.bottom}px`;
 			dataset.rows = String(layout.rows);
