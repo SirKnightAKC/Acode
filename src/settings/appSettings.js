@@ -215,6 +215,20 @@ export default function otherSettings() {
 			category: categories.quickTools,
 		},
 		{
+			key: "cursorControllerCompact",
+			text: "Compact cursor controller",
+			checkbox: values.cursorControllerCompact,
+			info: "Small knob in its original place on the key bar.",
+			category: categories.quickTools,
+		},
+		{
+			key: "tabletMode",
+			text: "Tablet mode",
+			checkbox: values.tabletMode,
+			info: "Larger interface and editor text.",
+			category: categories.interface,
+		},
+		{
 			key: "cursorControllerSize",
 			text: "Cursor controller size",
 			value: values.cursorControllerSize || 20,
@@ -551,6 +565,13 @@ export default function otherSettings() {
 				value = Number(value);
 				if (!Number.isInteger(value)) return;
 				value = Math.min(160, Math.max(70, value));
+				break;
+
+			case "tabletMode":
+				await appSettings.update({
+					uiZoom: value ? 125 : 100,
+					fontSize: value ? "15px" : "12px",
+				});
 				break;
 
 			case "cursorControllerSize":
