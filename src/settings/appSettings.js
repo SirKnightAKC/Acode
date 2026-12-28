@@ -215,6 +215,32 @@ export default function otherSettings() {
 			category: categories.quickTools,
 		},
 		{
+			key: "cursorControllerSize",
+			text: "Cursor controller size",
+			value: values.cursorControllerSize || 20,
+			valueText: (value) =>
+				({ 20: "Small", 32: "Medium", 44: "Large" })[value] || "Small",
+			select: [
+				[20, "Small"],
+				[32, "Medium"],
+				[44, "Large"],
+			],
+			category: categories.quickTools,
+		},
+		{
+			key: "cursorControllerPosition",
+			text: "Cursor controller position",
+			value: values.cursorControllerPosition || "right",
+			valueText: (value) =>
+				({ left: "Left", middle: "Middle", right: "Right" })[value] || "Right",
+			select: [
+				["left", "Left"],
+				["middle", "Middle"],
+				["right", "Right"],
+			],
+			category: categories.quickTools,
+		},
+		{
 			key: "cursorControllerHaptics",
 			text: strings["cursor controller haptics"],
 			checkbox: values.cursorControllerHaptics,
@@ -525,6 +551,10 @@ export default function otherSettings() {
 				value = Number(value);
 				if (!Number.isInteger(value)) return;
 				value = Math.min(160, Math.max(70, value));
+				break;
+
+			case "cursorControllerSize":
+				value = Number(value) || 20;
 				break;
 
 			case "quickTools":
