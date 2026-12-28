@@ -1,13 +1,11 @@
 import fsOperation from "fileSystem";
 import ThemeBuilder from "theme/builder";
 import themes from "theme/list";
-import { getSystemEditorTheme } from "theme/preInstalled";
 import areEqual from "utils/areEqual";
 import helpers from "utils/helpers";
 import Url from "utils/Url";
 import config from "./config";
 import lang from "./lang";
-import { isDeviceDarkTheme } from "./systemConfiguration";
 
 /**
  * @typedef {object} fileBrowserSettings
@@ -160,6 +158,8 @@ class Settings {
 			quickToolsTriggerMode: this.QUICKTOOLS_TRIGGER_MODE_TOUCH,
 			cursorController: true,
 			cursorControllerHaptics: true,
+			cursorControllerSize: 20,
+			cursorControllerPosition: "right",
 			appFont: "",
 			editorFont: "Roboto Mono",
 			vibrateOnTap: true,
@@ -247,10 +247,8 @@ class Settings {
 		if (this.#initialized) return;
 		this.settingsFile = Url.join(DATA_STORAGE, "settings.json");
 
-		this.#defaultSettings.appTheme = "system";
-		this.#defaultSettings.editorTheme = getSystemEditorTheme(
-			isDeviceDarkTheme(),
-		);
+		this.#defaultSettings.appTheme = "dark";
+		this.#defaultSettings.editorTheme = "vscodeDark";
 
 		this.#initialized = true;
 
