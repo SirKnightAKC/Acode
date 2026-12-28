@@ -711,7 +711,7 @@ async function loadApp() {
 	);
 	const $header = tile({
 		type: "header",
-		text: "Acode",
+		text: "Knight Code",
 		lead: $navToggler,
 		tail: $menuToggler,
 	});
