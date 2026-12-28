@@ -230,7 +230,7 @@ const APP_BINDING_CONFIG = [
 	{
 		name: "run",
 		description: "Run current file",
-		key: "F5",
+		key: "F5|Shift-Alt-P",
 		action: "run",
 		readOnly: false,
 		editorOnly: true,
